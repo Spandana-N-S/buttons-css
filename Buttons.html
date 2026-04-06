@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Button Collection</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Fontawesome CDN Link -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
+  <!-- Boxicons CDN Link -->
+  <link href='https://unpkg.com/boxicons@2.0.7/css/boxicons.min.css' rel='stylesheet'>
+</head>
+<body>
+
+  <!-- Example 1: Original Button Click Animation -->
+  <div class="button-container">
+    <h2>Button Click Animation</h2>
+    <button class="button">Click Me</button>
+    <script>
+      const button = document.querySelector(".button");
+      button.addEventListener("click", (e) => {
+        e.preventDefault();
+        button.classList.add("animate");
+        setTimeout(() => {
+          button.classList.remove("animate");
+        }, 600);
+      });
+    </script>
+  </div>
+
+  <!-- Example 2: Dark/Light Mode Toggle Button -->
+  <div class="button-container">
+    <h2>Dark/Light Mode Toggle</h2>
+    <input type="checkbox" id="dark-mode">
+    <label for="dark-mode"></label>
+    <div class="background"></div>
+  </div>
+
+  <!-- Example 3: Toggle Button Animation -->
+  <div class="button-container">
+    <h2>Toggle Button Animation</h2>
+    <div class="toggle"></div>
+    <script>
+      const toggleBtn = document.querySelector(".toggle");
+      toggleBtn.addEventListener("click", () => toggleBtn.classList.toggle("active"));
+    </script>
+  </div>
+
+  <!-- Example 4: Button with Loading Animation -->
+  <div class="button-container">
+    <h2>Loading Button</h2>
+    <div class="loading-button">
+      <i class="fa-solid fa-circle-notch icon spinner"></i>
+      <span class="btn-text">Add to Cart</span>
+    </div>
+    <script>
+      let btn = document.querySelector(".loading-button"),
+          spinIcon = document.querySelector(".spinner"),
+          btnText = document.querySelector(".btn-text");
+      btn.addEventListener("click", () => {
+        btn.style.cursor = "wait";
+        btn.classList.add("checked");
+        spinIcon.classList.add("spin");
+        btnText.textContent = "Loading";
+        setTimeout(() => {
+          btn.style.pointerEvents = "none";
+          spinIcon.classList.replace("spinner", "check");
+          spinIcon.classList.replace("fa-circle-notch", "fa-check");
+          btnText.textContent = "Done";
+        }, 4500);
+      });
+    </script>
+  </div>
+
+  <!-- Example 5: Animated Heart Toggle Button -->
+  <div class="button-container">
+    <h2>Heart Toggle Button</h2>
+    <div class="heart">
+      <span class="circle"></span>
+    </div>
+    <script>
+      const heart = document.querySelector(".heart");
+      heart.addEventListener("click", () => {
+        if(!heart.classList.contains("forward")){
+          heart.classList.add("forward");
+          heart.classList.remove("reverse");
+        } else {
+          heart.classList.add("reverse");
+          heart.classList.remove("forward");
+        }
+      });
+    </script>
+  </div>
+
+  <!-- Example 6: Increment & Decrement Button -->
+  <div class="button-container">
+    <h2>Increment/Decrement</h2>
+    <div class="wrapper">
+      <span class="minus">-</span>
+      <span class="num">01</span>
+      <span class="plus">+</span>
+    </div>
+    <script>
+      const plus = document.querySelector(".plus"),
+            minus = document.querySelector(".minus"),
+            num = document.querySelector(".num");
+      let a = 1;
+      plus.addEventListener("click", () => {
+        a++;
+        a = (a < 10) ? "0" + a : a;
+        num.innerText = a;
+      });
+      minus.addEventListener("click", () => {
+        if(a > 1){
+          a--;
+          a = (a < 10) ? "0" + a : a;
+          num.innerText = a;
+        }
+      });
+    </script>
+  </div>
+
+  <!-- Example 7: Button with Progress Bar (Download) -->
+  <div class="button-container">
+    <h2>Download Button</h2>
+    <div class="download-button">
+      <div class="content">
+        <i class='bx bx-cloud-download'></i>
+        <span class="button-text">Download</span>
+      </div>
+    </div>
+    <script>
+      const downloadBtn = document.querySelector(".download-button");
+      downloadBtn.addEventListener("click", () => {
+        downloadBtn.classList.add("active");
+        setTimeout(() => {
+          downloadBtn.classList.remove("active");
+          downloadBtn.querySelector("i").classList.replace("bx-cloud-download", "bx-check-circle");
+          downloadBtn.querySelector("span").innerText = "Completed";
+        }, 6000);
+      });
+    </script>
+  </div>
+
+  <!-- Example 8: Button with Progress Bar (Upload) -->
+  <div class="button-container">
+    <h2>Upload Button</h2>
+    <div class="upload-button">
+      <div class="text-icon">
+        <i class='bx bx-cloud-upload'></i>
+        <span class="text">Upload File</span>
+      </div>
+    </div>
+    <script>
+      const uploadBtn = document.querySelector(".upload-button"),
+            uploadText = document.querySelector(".text");
+      uploadBtn.addEventListener("click", () => {
+        uploadBtn.classList.add("progress");
+        uploadText.innerText = "Uploading...";
+        setTimeout(() => {
+          uploadBtn.classList.remove("progress");
+          uploadText.innerText = "Uploaded";
+        }, 6000);
+      });
+    </script>
+  </div>
+
+  <!-- Example 9: Button Ripple Effect -->
+  <div class="button-container">
+    <h2>Ripple Effect Button</h2>
+    <div class="buttons">
+      <a class="ripple-button" href="#">Button</a>
+      <a class="ripple-button two" href="#">Button</a>
+    </div>
+    <script>
+      let rippleBtns = document.querySelectorAll(".ripple-button");
+      for (var i = 0; i < rippleBtns.length; i++) {
+        rippleBtns[i].addEventListener("click", (e) => {
+          e.preventDefault();
+          let overlay = document.createElement('span');
+          overlay.classList.add("overlay");
+          e.target.appendChild(overlay);
+          let xValue = e.clientX - e.target.offsetLeft;
+          let yValue = e.clientY - e.target.offsetTop;
+          overlay.style.left = xValue + "px";
+          overlay.style.top = yValue + "px";
+        });
+      }
+    </script>
+  </div>
+
+  <!-- Example 10: Hamburger Menu Transformation -->
+  <div class="button-container">
+    <h2>Hamburger Menu</h2>
+    <div class="box">
+      <div class="icon">
+        <i class='bx bx-menu open'></i>
+        <i class='bx bx-x close'></i>
+      </div>
+      <div class="icon line">
+        <i class='bx bx-menu open'></i>
+        <i class='bx bx-list-ul close'></i>
+      </div>
+      <div class="icon">
+        <i class='bx bx-grid-alt open'></i>
+        <i class='bx bx-x close'></i>
+      </div>
+      <div class="icon line">
+        <i class='bx bx-menu open'></i>
+        <i class='bx bx-menu-alt-right close'></i>
+      </div>
+      <div class="icon">
+        <i class='bx bx-menu open'></i>
+        <i class='bx bx-right-arrow-alt close'></i>
+      </div>
+    </div>
+    <script>
+      let menuBtns = document.querySelectorAll(".icon");
+      for (var i = 0; i < menuBtns.length; i++) {
+        menuBtns[i].addEventListener("click", (e) => {
+          e.target.classList.toggle("active");
+        });
+      }
+    </script>
+  </div>
+
+  <!-- Example 11: Custom Radio Button -->
+  <div class="button-container">
+    <h2>Custom Radio Button</h2>
+    <div class="card">
+      <div class="title">Choose Your Course</div>
+      <div class="content">
+        <input type="radio" name="rd" id="one">
+        <input type="radio" name="rd" id="two">
+        <input type="radio" name="rd" id="three">
+        <label for="one" class="box first">
+          <div class="plan">
+            <span class="circle"></span>
+            <span class="yearly">HTML & CSS</span>
+          </div>
+          <span class="price">100$/year</span>
+        </label>
+        <label for="two" class="box second">
+          <div class="plan">
+            <span class="circle"></span>
+            <span class="yearly">JavaScript</span>
+          </div>
+          <span class="price">120$/year</span>
+        </label>
+        <label for="three" class="box third">
+          <div class="plan">
+            <span class="circle"></span>
+            <span class="yearly">PHP & MySQL</span>
+          </div>
+          <span class="price">150$/year</span>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Example 12: Animated Share Button -->
+  <div class="button-container">
+    <h2>Share Button</h2>
+    <div class="mainbox">
+      <input type="checkbox" id="check">
+      <label for="check">Share</label>
+      <div class="media-icons">
+        <a href="#"><i class="fab fa-facebook"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Example 13: Share Button Animation -->
+  <div class="button-container">
+    <h2>Share Button Hover</h2>
+    <div class="share-main-div">
+      <div class="social-media">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Example 14: Custom Radio Buttons (Student/Teacher) -->
+  <div class="button-container">
+    <h2>Custom Radio (Student/Teacher)</h2>
+    <div class="radio-wrapper">
+      <input type="radio" name="select" id="option-1" checked>
+      <input type="radio" name="select" id="option-2">
+      <label for="option-1" class="option option-1">
+        <div class="dot"></div>
+        <span>Student</span>
+      </label>
+      <label for="option-2" class="option option-2">
+        <div class="dot"></div>
+        <span>Teacher</span>
+      </label>
+    </div>
+  </div>
+
+  <!-- Example 15: Button Border Animation -->
+  <div class="button-container">
+    <h2>Border Animation</h2>
+    <div class="btn">
+      <a href="#"><span>Hover Me</span></a>
+    </div>
+  </div>
+
+  <!-- Example 16: Button Ripple Effect (Text) -->
+  <div class="button-container">
+    <h2>Ripple Effect (Text)</h2>
+    <div class="ripple-wrapper">
+      <div class="text">Button Ripple Effect</div>
+      <p>using HTML CSS & JavaScript</p>
+      <div class="btns">
+        <a href="#">Click me</a>
+        <a href="#">Click me</a>
+      </div>
+    </div>
+    <script>
+      const rippleButtons = document.querySelectorAll(".btns a");
+      rippleButtons.forEach((button) => {
+        button.onclick = function(e){
+          let x = e.clientX - e.target.offsetLeft;
+          let y = e.clientY - e.target.offsetTop;
+          let ripple = document.createElement("span");
+          ripple.style.left = `${x}px`;
+          ripple.style.top = `${y}px`;
+          this.appendChild(ripple);
+          setTimeout(function(){
+            ripple.remove();
+          }, 600);
+        }
+      });
+    </script>
+  </div>
+
+  <!-- Example 17: 3D Flip Buttons -->
+  <div class="button-container">
+    <h2>3D Flip Buttons</h2>
+    <div class="flip-buttons">
+      <span><a href="#"></a></span>
+      <span><a href="#"></a></span>
+    </div>
+  </div>
+
+  <!-- Example 18: Glowing Button on Hover -->
+  <div class="button-container">
+    <h2>Glowing Button</h2>
+    <button class="glow-button">Hover Me</button>
+  </div>
+
+  <!-- Example 19: Glowing CSS Buttons -->
+  <div class="button-container">
+    <h2>Glowing Buttons</h2>
+    <div class="glow-buttons">
+      <button>Hover Me</button>
+      <button>Hover Me</button>
+    </div>
+  </div>
+
+  <!-- Example 20: Button Shining Hover Effect -->
+  <div class="button-container">
+    <h2>Shining Effect</h2>
+    <div class="shine-buttons">
+      <button>Hover Me</button>
+      <button>Hover Me</button>
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,1240 @@
+/* Import Google font - Poppins */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  background-color: #f0faff;
+  padding: 40px 20px;
+  gap: 60px;
+}
+
+/* Container for each button example */
+.button-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 30px;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.button-container h2 {
+  font-size: 18px;
+  color: #333;
+  font-weight: 600;
+}
+
+/* ============================================
+   Example 1: Button Click Animation (Original)
+   ============================================ */
+.button {
+  position: relative;
+  padding: 10px 22px;
+  border-radius: 6px;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  background-color: #7d2ae8;
+  transition: all 0.2s ease;
+}
+
+.button:active {
+  transform: scale(0.96);
+}
+
+.button:before,
+.button:after {
+  position: absolute;
+  content: "";
+  width: 150%;
+  left: 50%;
+  height: 100%;
+  transform: translateX(-50%);
+  z-index: -1000;
+  background-repeat: no-repeat;
+}
+
+.button.animate::before {
+  top: -70%;
+  background-image: radial-gradient(circle, #7d2ae8 20%, transparent 20%),
+    radial-gradient(circle, transparent 20%, #7d2ae8 20%, transparent 30%),
+    radial-gradient(circle, #7d2ae8 20%, transparent 20%),
+    radial-gradient(circle, #7d2ae8 20%, transparent 20%),
+    radial-gradient(circle, transparent 10%, #7d2ae8 15%, transparent 20%),
+    radial-gradient(circle, #7d2ae8 20%, transparent 20%),
+    radial-gradient(circle, #7d2ae8 20%, transparent 20%),
+    radial-gradient(circle, #7d2ae8 20%, transparent 20%),
+    radial-gradient(circle, #7d2ae8 20%, transparent 20%);
+  background-size: 10% 10%, 20% 20%, 15% 15%, 20% 20%, 18% 18%, 10% 10%, 15% 15%,
+    10% 10%, 18% 18%;
+  animation: greentopBubbles ease-in-out 0.6s forwards infinite;
+}
+
+@keyframes greentopBubbles {
+  0% {
+    background-position: 5% 90%, 10% 90%, 10% 90%, 15% 90%, 25% 90%, 25% 90%,
+      40% 90%, 55% 90%, 70% 90%;
+  }
+  50% {
+    background-position: 0% 80%, 0% 20%, 10% 40%, 20% 0%, 30% 30%, 22% 50%,
+      50% 50%, 65% 20%, 90% 30%;
+  }
+  100% {
+    background-position: 0% 70%, 0% 10%, 10% 30%, 20% -10%, 30% 20%, 22% 40%,
+      50% 40%, 65% 10%, 90% 20%;
+    background-size: 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%;
+  }
+}
+
+.button.animate::after {
+  bottom: -70%;
+  background-image: radial-gradient(circle, #7d2ae8 20%, transparent 20%),
+    radial-gradient(circle, #7d2ae8 20%, transparent 20%),
+    radial-gradient(circle, transparent 10%, #7d2ae8 15%, transparent 20%),
+    radial-gradient(circle, #7d2ae8 20%, transparent 20%),
+    radial-gradient(circle, #7d2ae8 20%, transparent 20%),
+    radial-gradient(circle, #7d2ae8 20%, transparent 20%),
+    radial-gradient(circle, #7d2ae8 20%, transparent 20%);
+  background-size: 15% 15%, 20% 20%, 18% 18%, 20% 20%, 15% 15%, 20% 20%, 18% 18%;
+  animation: greenbottomBubbles ease-in-out 0.6s forwards infinite;
+}
+
+@keyframes greenbottomBubbles {
+  0% {
+    background-position: 10% -10%, 30% 10%, 55% -10%, 70% -10%, 85% -10%,
+      70% -10%, 70% 0%;
+  }
+  50% {
+    background-position: 0% 80%, 20% 80%, 45% 60%, 60% 100%, 75% 70%, 95% 60%,
+      105% 0%;
+  }
+  100% {
+    background-position: 0% 90%, 20% 90%, 45% 70%, 60% 110%, 75% 80%, 95% 70%,
+      110% 10%;
+    background-size: 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%;
+  }
+}
+
+/* ============================================
+   Example 2: Dark/Light Mode Toggle Button
+   ============================================ */
+#dark-mode {
+  display: none;
+}
+
+#dark-mode + label {
+  position: relative;
+  width: 120px;
+  height: 50px;
+  display: block;
+  background: #d9d9d9;
+  border-radius: 100px;
+  cursor: pointer;
+  box-shadow: inset 0px 5px 15px rgba(0,0,0,0.3), inset 0px -5px 15px rgba(255,255,255,0.3);
+}
+
+#dark-mode + label:after {
+  content: '';
+  position: absolute;
+  height: 40px;
+  width: 40px;
+  background: #f2f2f2;
+  border-radius: 100px;
+  top: 5px;
+  left: 5px;
+  transition: 0.5s;
+  box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+}
+
+#dark-mode:checked + label:after {
+  left: 115px;
+  transform: translateX(-100%);
+  background: linear-gradient(180deg,#777,#3a3a3a);
+}
+
+#dark-mode:checked + label {
+  background: #242424;
+}
+
+#dark-mode + label + .background {
+  position: absolute;
+  width: 100%;
+  height: 100vh;
+  background: #fff;
+  z-index: -1;
+  transition: 0.5s;
+  top: 0;
+  left: 0;
+}
+
+#dark-mode:checked + label + .background {
+  background: #242424;
+}
+
+/* ============================================
+   Example 3: Toggle Button Animation
+   ============================================ */
+.toggle {
+  position: relative;
+  height: 12px;
+  width: 125px;
+  cursor: pointer;
+  border-radius: 25px;
+  background-color: #fff;
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+}
+
+.toggle::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 50px;
+  width: 50px;
+  border-radius: 50%;
+  background-color: #7d2ae8;
+  border: 10px solid #fff;
+  transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+}
+
+.toggle.active::before {
+  left: calc(100% - 70px);
+  background-color: #fff;
+  border-color: #7d2ae8;
+}
+
+/* ============================================
+   Example 4: Button with Loading Animation
+   ============================================ */
+.loading-button {
+  display: flex;
+  align-items: center;
+  padding: 20px 36px;
+  border-radius: 8px;
+  background-color: #4070f4;
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  user-select: none;
+}
+
+.loading-button .icon {
+  font-size: 28px;
+  color: #fff;
+  margin-right: 10px;
+  display: none;
+}
+
+.loading-button.checked .icon {
+  display: flex;
+}
+
+.icon.spinner.spin {
+  animation: spin 1.3s ease-in-out infinite;
+}
+
+@keyframes spin {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.icon.check {
+  display: inline-flex;
+  height: 32px;
+  width: 32px;
+  font-size: 18px;
+  border-radius: 50%;
+  align-items: center;
+  justify-content: center;
+  background-color: #6e93f7;
+}
+
+.loading-button .btn-text {
+  font-size: 20px;
+  font-weight: 500;
+  color: #fff;
+}
+
+/* ============================================
+   Example 5: Animated Heart Toggle Button
+   ============================================ */
+.heart {
+  position: relative;
+  height: 70px;
+  width: 70px;
+  background-color: #fff;
+  transform: rotate(-45deg);
+  border-bottom-left-radius: 100px;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+}
+
+.heart::before {
+  content: '';
+  position: absolute;
+  height: 100%;
+  width: 100%;
+  top: -50%;
+  left: 0;
+  border-radius: 50px;
+  background-color: #fff;
+}
+
+.heart::after {
+  content: '';
+  position: absolute;
+  height: 100%;
+  width: 100%;
+  top: 0;
+  right: -50%;
+  border-radius: 50px;
+  background-color: #fff;
+}
+
+.heart,
+.heart::before,
+.heart::after {
+  transition: 0.6s;
+  transition-delay: 0.3s;
+}
+
+.heart.forward,
+.heart.forward::before,
+.heart.forward::after {
+  background-color: #eb608c;
+}
+
+.heart .circle {
+  position: absolute;
+  height: 55px;
+  width: 55px;
+  left: 7px;
+  top: -28px;
+  border-radius: 50%;
+  z-index: 100;
+  transition: 0.6s;
+  background-color: #fff;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.15);
+}
+
+.heart.forward .circle {
+  animation: move 0.6s forwards;
+}
+
+@keyframes move {
+  0% { left: 7px; top: -28px; }
+  50% { top: -1px; left: 17px; }
+  100% { left: 42px; top: 7px; }
+}
+
+.heart.reverse .circle {
+  animation: back1 0.6s forwards;
+}
+
+@keyframes back1 {
+  0% { left: 42px; top: 7px; }
+  50% { left: 17px; top: 1px; }
+  100% { left: 7px; top: -28px; }
+}
+
+/* ============================================
+   Example 6: Increment & Decrement Button
+   ============================================ */
+.wrapper {
+  height: 120px;
+  min-width: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #FFF;
+  border-radius: 12px;
+  box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+}
+
+.wrapper span {
+  width: 100%;
+  text-align: center;
+  font-size: 55px;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+}
+
+.wrapper span.num {
+  font-size: 50px;
+  border-right: 2px solid rgba(0,0,0,0.2);
+  border-left: 2px solid rgba(0,0,0,0.2);
+  pointer-events: none;
+}
+
+/* ============================================
+   Example 7: Button with Progress Bar (Download)
+   ============================================ */
+.download-button {
+  position: relative;
+  height: 70px;
+  width: 250px;
+  background: #7D2AE8;
+  border-radius: 55px;
+  cursor: pointer;
+  box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+  transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  overflow: hidden;
+}
+
+.download-button.active {
+  height: 20px;
+  width: 350px;
+}
+
+.download-button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  height: 100%;
+  width: 100%;
+  background: #5b13b9;
+  border-radius: 55px;
+  transition: all 6s ease-in-out;
+}
+
+.download-button.active::before {
+  animation: layer 6s ease-in-out forwards;
+}
+
+@keyframes layer { 100% { left: 0%; } }
+
+.download-button .content {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  transition-delay: 0.2s;
+}
+
+.download-button.active .content {
+  transform: translateY(50px);
+}
+
+.download-button .content i,
+.download-button .content .button-text {
+  color: #fff;
+  font-size: 30px;
+  font-weight: 500;
+}
+
+.download-button .content .button-text {
+  font-size: 22px;
+  margin-left: 8px;
+}
+
+/* ============================================
+   Example 8: Button with Progress Bar (Upload)
+   ============================================ */
+.upload-button {
+  position: relative;
+  height: 55px;
+  max-width: 250px;
+  width: 100%;
+  background: #7d2ae8;
+  border-radius: 6px;
+  cursor: pointer;
+  box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+  overflow: hidden;
+}
+
+.upload-button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  height: 100%;
+  width: 100%;
+  background: rgba(0,0,0,0.2);
+  border-radius: 6px;
+}
+
+.upload-button.progress::before {
+  animation: progress 6s ease-in-out forwards;
+}
+
+@keyframes progress {
+  0% { left: -100%; }
+  10% { left: -97%; }
+  20% { left: -92%; }
+  30% { left: -82%; }
+  40% { left: -62%; }
+  50% { left: -38%; }
+  60% { left: -18%; }
+  80% { left: -14%; }
+  90% { left: -7%; }
+  100% { left: 0%; }
+}
+
+.upload-button .text-icon {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.upload-button .text-icon i,
+.upload-button .text-icon span {
+  position: relative;
+  color: #fff;
+  font-size: 26px;
+}
+
+.upload-button .text-icon span {
+  font-size: 20px;
+  font-weight: 400;
+  margin-left: 8px;
+}
+
+/* ============================================
+   Example 9: Button Ripple Effect
+   ============================================ */
+.buttons .ripple-button {
+  position: relative;
+  display: inline-block;
+  color: #fff;
+  padding: 12px 38px;
+  background: linear-gradient(90deg, #6616d0, #ac34e7);
+  border-radius: 45px;
+  margin: 10px;
+  font-size: 20px;
+  font-weight: 400;
+  text-decoration: none;
+  box-shadow: 3px 5px rgba(0, 0, 0, 0.1);
+  border-top: 1px solid rgba(0,0,0,0.1);
+  overflow: hidden;
+}
+
+.buttons .ripple-button.two {
+  background: linear-gradient(90deg, #025ce3, #4e94fd);
+}
+
+.buttons .ripple-button .overlay {
+  position: absolute;
+  background: #fff;
+  top: 0;
+  left: 0;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  animation: blink 0.5s linear;
+  pointer-events: none;
+}
+
+@keyframes blink {
+  0% { height: 0px; width: 0px; opacity: 0.3; }
+  100% { height: 400px; width: 400px; opacity: 0; }
+}
+
+/* ============================================
+   Example 10: Hamburger Menu Transformation
+   ============================================ */
+.box {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  padding: 20px 15px;
+  border-radius: 6px;
+}
+
+.box .icon {
+  position: relative;
+  height: 55px;
+  width: 55px;
+  border: 1px solid rgba(0,0,0,0.3);
+  border-radius: 6px;
+  cursor: pointer;
+  margin: 0 8px;
+  transition: all 0.3s ease;
+}
+
+.box .icon.active { background: #FF676D; }
+.box .icon.line.active { background: #FFF; }
+
+.box .icon i {
+  position: absolute;
+  font-size: 35px;
+  left: 50%;
+  top: 50%;
+  color: #333;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  transition: all 0.3s ease;
+}
+
+.box .icon.active i { color: #fff; }
+.box .icon.line.active i { color: #333; }
+
+.box .icon i.close { opacity: 0; }
+.box .icon.active i.close { opacity: 1; transform: translate(-50%, -50%) rotate(180deg); }
+.box .icon.active i.open { opacity: 0; transform: translate(-50%, -50%) rotate(180deg); }
+.box .icon.line.active i.close { transform: translate(-50%, -50%) rotate(0deg); }
+.box .icon.line.active i.open { transform: translate(-50%, -50%) rotate(0deg); }
+
+/* ============================================
+   Example 11: Custom Radio Button
+   ============================================ */
+.card {
+  max-width: 300px;
+  width: 100%;
+  background: #fff;
+  border-radius: 5px;
+  padding: 20px;
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.15);
+}
+
+.card .title { font-size: 20px; font-weight: 500; }
+.card .content { margin-top: 20px; }
+
+.card label.box {
+  background: #ddd;
+  margin-top: 12px;
+  padding: 10px 12px;
+  display: flex;
+  border-radius: 5px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+#one:checked ~ label.first,
+#two:checked ~ label.second,
+#three:checked ~ label.third {
+  border-color: #8E49E8;
+  background: #d5bbf7;
+}
+
+.card label.box:hover { background: #d5bbf7; }
+
+.card label.box .circle {
+  height: 22px;
+  width: 22px;
+  background: #ccc;
+  border: 5px solid transparent;
+  display: inline-block;
+  margin-right: 15px;
+  border-radius: 50%;
+  transition: all 0.25s ease;
+  box-shadow: inset -4px -4px 10px rgba(0, 0, 0, 0.2);
+}
+
+#one:checked ~ label.first .circle,
+#two:checked ~ label.second .circle,
+#three:checked ~ label.third .circle {
+  border-color: #8E49E8;
+  background: #fff;
+}
+
+.card label.box .plan { display: flex; width: 100%; align-items: center; }
+.card input[type="radio"] { display: none; }
+.card label.box .yearly { font-size: 16px; font-weight: 500; }
+.card label.box .price { margin-left: auto; font-size: 16px; font-weight: 500; }
+
+/* ============================================
+   Example 12: Animated Share Button
+   ============================================ */
+.mainbox { position: relative; }
+
+.mainbox label {
+  position: relative;
+  background: #fff;
+  height: 50px;
+  width: 150px;
+  border-radius: 35px;
+  line-height: 50px;
+  text-align: center;
+  font-size: 22px;
+  font-weight: 500;
+  text-transform: uppercase;
+  display: block;
+  color: #0984e3;
+  cursor: pointer;
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.5);
+  transition: all 0.3s ease;
+}
+
+.mainbox label:hover { letter-spacing: 1px; }
+.mainbox label::before {
+  content: 'Cancel';
+  position: absolute;
+  height: 100%;
+  width: 100%;
+  left: 0;
+  top: 0;
+  background: #fff;
+  border-radius: 35px;
+  opacity: 0;
+}
+
+.mainbox #check { display: none; }
+.mainbox #check:checked ~ label::before { opacity: 1; }
+
+.mainbox .media-icons {
+  position: absolute;
+  left: 50%;
+  top: -120px;
+  transform: translateX(-50%);
+  background: #fff;
+  width: 140%;
+  height: 110%;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  border-radius: 35px;
+  padding: 4px;
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.5);
+  transition: all 0.3s ease;
+}
+
+.mainbox #check:checked ~ .media-icons {
+  opacity: 1;
+  pointer-events: auto;
+  top: -84px;
+}
+
+.mainbox .media-icons::before {
+  content: '';
+  width: 18px;
+  height: 18px;
+  position: absolute;
+  left: 50%;
+  background: #fff;
+  bottom: -9px;
+  transform: translateX(-50%) rotate(45deg);
+  z-index: -1;
+}
+
+.mainbox .media-icons a {
+  font-size: 22px;
+  color: #0984e3;
+  transition: all 0.3s ease;
+}
+
+.mainbox .media-icons a:hover { transform: translateY(-2px); }
+.mainbox .media-icons a:nth-child(1):hover { color: #426782; }
+.mainbox .media-icons a:nth-child(2):hover { color: #1da1f2; }
+.mainbox .media-icons a:nth-child(3):hover { color: #e1306c; }
+.mainbox .media-icons a:nth-child(4):hover { color: #ff0000; }
+
+/* ============================================
+   Example 13: Share Button Animation (Hover)
+   ============================================ */
+.share-main-div {
+  position: relative;
+  height: 65px;
+  width: 200px;
+  background: #fff;
+  border-radius: 4px;
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow: 0px 5px 3px 0px rgba(0, 0, 0, 0.35);
+}
+
+.share-main-div::before {
+  content: 'Share';
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  border-radius: 4px;
+  color: #34495e;
+  font-size: 22px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.4s linear;
+}
+
+.share-main-div:hover::before { left: -200px; }
+
+.share-main-div .social-media {
+  position: absolute;
+  top: 0;
+  right: -200px;
+  height: 100%;
+  width: 100%;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  transition: all 0.4s ease-in-out;
+}
+
+.share-main-div:hover .social-media { right: 0; }
+
+.social-media i {
+  font-size: 22px;
+  color: #34495e;
+  transition: all 0.3s linear;
+}
+
+.social-media i:hover { transform: scale(1.1); }
+
+/* ============================================
+   Example 14: Custom Radio (Student/Teacher)
+   ============================================ */
+.radio-wrapper {
+  display: inline-flex;
+  background: #fff;
+  height: 80px;
+  width: 320px;
+  align-items: center;
+  justify-content: space-evenly;
+  border-radius: 5px;
+  padding: 20px 15px;
+  box-shadow: 5px 5px 30px rgba(0,0,0,0.2);
+}
+
+.radio-wrapper .option {
+  background: #fff;
+  height: 100%;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  margin: 0 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  padding: 0 10px;
+  border: 2px solid lightgrey;
+  transition: all 0.3s ease;
+}
+
+.radio-wrapper .option .dot {
+  height: 20px;
+  width: 20px;
+  background: #d9d9d9;
+  border-radius: 50%;
+  position: relative;
+}
+
+.radio-wrapper .option .dot::before {
+  position: absolute;
+  content: "";
+  top: 4px;
+  left: 4px;
+  width: 12px;
+  height: 12px;
+  background: #0069d9;
+  border-radius: 50%;
+  opacity: 0;
+  transform: scale(1.5);
+  transition: all 0.3s ease;
+}
+
+.radio-wrapper input[type="radio"] { display: none; }
+
+#option-1:checked ~ .option-1,
+#option-2:checked ~ .option-2 {
+  border-color: #0069d9;
+  background: #0069d9;
+}
+
+#option-1:checked ~ .option-1 .dot,
+#option-2:checked ~ .option-2 .dot { background: #fff; }
+
+#option-1:checked ~ .option-1 .dot::before,
+#option-2:checked ~ .option-2 .dot::before {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.radio-wrapper .option span {
+  font-size: 18px;
+  color: #808080;
+}
+
+#option-1:checked ~ .option-1 span,
+#option-2:checked ~ .option-2 span { color: #fff; }
+
+/* ============================================
+   Example 15: Button Border Animation
+   ============================================ */
+.btn a {
+  position: relative;
+  color: #f5f5f5;
+  height: 70px;
+  width: 220px;
+  display: block;
+  text-align: center;
+  border-radius: 10px;
+  text-decoration: none;
+  background-image: linear-gradient(115deg,#4fcf70,#fad648,#a767e5,#12bcfe,#44ce7b);
+}
+
+.btn a:hover { animation: rotate 0.4s linear infinite; }
+
+@keyframes rotate {
+  100% { filter: hue-rotate(-360deg); }
+}
+
+.btn a span {
+  height: 88%;
+  width: 96%;
+  background: #111;
+  display: block;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 6px;
+  line-height: 62px;
+  font-size: 25px;
+  transform: translate(-50%, -50%);
+}
+
+/* ============================================
+   Example 16: Button Ripple Effect (Text)
+   ============================================ */
+.ripple-wrapper {
+  background: #fff;
+  padding: 20px 30px;
+  box-shadow: 0px 0px 10px rgba(0,0,0,0.25);
+}
+
+.ripple-wrapper .text {
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.ripple-wrapper p {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.ripple-wrapper .btns {
+  display: flex;
+  margin: 30px 0 20px 0;
+}
+
+.ripple-wrapper .btns a {
+  position: relative;
+  margin: 0 20px;
+  height: 60px;
+  width: 160px;
+  display: block;
+  line-height: 60px;
+  border-radius: 30px;
+  text-decoration: none;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.ripple-wrapper .btns a:first-child {
+  background: linear-gradient(-90deg, #f5ce62, #e85a19);
+}
+
+.ripple-wrapper .btns a:last-child {
+  background: linear-gradient(90deg, #0162c8, #55e7fc);
+}
+
+.ripple-wrapper .btns a > span {
+  position: absolute;
+  background: #fff;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: ripples 0.6s linear infinite;
+}
+
+@keyframes ripples {
+  0% { width: 0px; height: 0px; opacity: 0.5; }
+  100% { width: 500px; height: 500px; opacity: 0; }
+}
+
+/* ============================================
+   Example 17: 3D Flip Buttons
+   ============================================ */
+.flip-buttons {
+  display: flex;
+  gap: 30px;
+}
+
+.flip-buttons span {
+  position: relative;
+  display: inline-flex;
+  width: 140px;
+  height: 50px;
+  perspective: 1000px;
+}
+
+.flip-buttons span a {
+  font-size: 16px;
+  letter-spacing: 1px;
+  transform-style: preserve-3d;
+  transform: translateZ(-20px);
+  transition: transform .25s;
+  font-family: 'Montserrat', sans-serif;
+  text-decoration: none;
+}
+
+.flip-buttons span a:before,
+.flip-buttons span a:after {
+  position: absolute;
+  content: "BUTTON";
+  height: 50px;
+  width: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid black;
+  box-sizing: border-box;
+}
+
+.flip-buttons span:nth-child(1) a:before {
+  color: #fff;
+  background: #000;
+  transform: rotateY(0deg) translateZ(20px);
+}
+
+.flip-buttons span:nth-child(1) a:after {
+  color: #000;
+  transform: rotateX(90deg) translateZ(20px);
+}
+
+.flip-buttons span:nth-child(2) a:before {
+  color: #fff;
+  background: black;
+  transform: rotateX(-90deg) translateZ(20px);
+}
+
+.flip-buttons span:nth-child(2) a:after {
+  color: #000;
+  transform: rotateY(0deg) translateZ(20px);
+}
+
+.flip-buttons span:nth-child(1) a:hover {
+  transform: translateZ(-20px) rotateX(-90deg);
+}
+
+.flip-buttons span:nth-child(2) a:hover {
+  transform: translateZ(-20px) rotateX(90deg);
+}
+
+/* ============================================
+   Example 18: Glowing Button on Hover
+   ============================================ */
+.glow-button {
+  position: relative;
+  height: 60px;
+  width: 200px;
+  border: none;
+  outline: none;
+  color: white;
+  background: #111;
+  cursor: pointer;
+  border-radius: 5px;
+  font-size: 18px;
+}
+
+.glow-button:before {
+  position: absolute;
+  content: '';
+  top: -2px;
+  left: -2px;
+  height: calc(100% + 4px);
+  width: calc(100% + 4px);
+  border-radius: 5px;
+  z-index: -1;
+  opacity: 0;
+  filter: blur(5px);
+  background: linear-gradient(45deg, #ff0000, #ff7300, #fffb00, #48ff00, #00ffd5, #002bff, #7a00ff, #ff00c8, #ff0000);
+  background-size: 400%;
+  transition: opacity .3s ease-in-out;
+  animation: animate 20s linear infinite;
+}
+
+.glow-button:hover:before {
+  opacity: 1;
+}
+
+.glow-button:hover:active {
+  background: none;
+}
+
+.glow-button:hover:active:before {
+  filter: blur(2px);
+}
+
+@keyframes animate {
+  0% { background-position: 0 0; }
+  50% { background-position: 400% 0; }
+  100% { background-position: 0 0; }
+}
+
+/* ============================================
+   Example 19: Glowing CSS Buttons
+   ============================================ */
+.glow-buttons {
+  display: flex;
+  gap: 20px;
+}
+
+.glow-buttons button {
+  position: relative;
+  height: 60px;
+  width: 160px;
+  border-radius: 50px;
+  border: none;
+  outline: none;
+  background: #111;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.5s;
+}
+
+.glow-buttons button:first-child:hover {
+  background: linear-gradient(90deg, #03a9f4, #f441a5, #ffeb3b, #03a9f4);
+  background-size: 400%;
+}
+
+.glow-buttons button:last-child:hover {
+  background: linear-gradient(90deg, #fa7199, #f5ce62, #e43603, #fa7199);
+  background-size: 400%;
+}
+
+.glow-buttons button:first-child:before,
+.glow-buttons button:last-child:before {
+  content: '';
+  position: absolute;
+  background: inherit;
+  top: -5px;
+  right: -5px;
+  bottom: -5px;
+  left: -5px;
+  border-radius: 50px;
+  filter: blur(20px);
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+
+.glow-buttons button:first-child:hover:before,
+.glow-buttons button:last-child:hover:before {
+  opacity: 1;
+  z-index: -1;
+}
+
+.glow-buttons button:hover {
+  z-index: 1;
+  animation: glow 8s linear infinite;
+}
+
+@keyframes glow {
+  0% { background-position: 0%; }
+  100% { background-position: 400%; }
+}
+
+/* ============================================
+   Example 20: Button Shining Hover Effect
+   ============================================ */
+.shine-buttons {
+  display: flex;
+  gap: 20px;
+}
+
+.shine-buttons button {
+  position: relative;
+  height: 55px;
+  width: 180px;
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  border-radius: 5px;
+  text-transform: uppercase;
+  border: 1px solid transparent;
+  outline: none;
+  cursor: pointer;
+  background: #0d0d0d;
+  overflow: hidden;
+  transition: 0.6s;
+}
+
+.shine-buttons button:first-child {
+  color: #206592;
+  border-color: #206592;
+}
+
+.shine-buttons button:last-child {
+  color: #ce5c0c;
+  border-color: #ce5c0c;
+}
+
+.shine-buttons button:before,
+.shine-buttons button:after {
+  position: absolute;
+  content: '';
+  left: 0;
+  top: 0;
+  height: 100%;
+  filter: blur(30px);
+  opacity: 0.4;
+  transition: 0.6s;
+}
+
+.shine-buttons button:before {
+  width: 60px;
+  background: rgba(255,255,255,0.6);
+  transform: translateX(-130px) skewX(-45deg);
+}
+
+.shine-buttons button:after {
+  width: 30px;
+  background: rgba(255,255,255,0.6);
+  transform: translateX(-130px) skewX(-45deg);
+}
+
+.shine-buttons button:hover:before,
+.shine-buttons button:hover:after {
+  opacity: 0.6;
+  transform: translateX(320px) skewX(-45deg);
+}
+
+.shine-buttons button:hover {
+  color: #f2f2f2;
+}
+
+.shine-buttons button:hover:first-child {
+  background: #206592;
+}
+
+.shine-buttons button:hover:last-child {
+  background: #ce5c0c;
+}
